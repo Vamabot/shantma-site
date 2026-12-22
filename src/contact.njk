@@ -1,0 +1,48 @@
+---
+layout: base.njk
+permalink: /contact.html
+canonicalPath: /contact
+title: "Contact Shant Marootian"
+description: "Contact Shant Marootian, a startup operator and former COO based in Charlotte, NC. Send a message and he will do his best to reply quickly."
+socialDescription: "Get in touch with Shant Marootian, operator, builder, and investor based in Charlotte, NC."
+scripts:
+  - contact.js
+---
+
+
+    <section class="section-first">
+      <div class="container">
+        <span class="section-eyebrow rise">Contact</span>
+        <h1 class="section-title section-title--tight rise">Want to ask me something?</h1>
+        <p class="lede rise">If you reach out, I do my best to reply ASAP.</p>
+
+        <form class="contact-form fade-in" id="contact-form">
+          <div class="form-row">
+            <div>
+              <label for="name" class="field-label">Name *</label>
+              <input type="text" id="name" name="name" required placeholder="Your name" autocomplete="name" class="field">
+            </div>
+            <div>
+              <label for="email" class="field-label">Email *</label>
+              <input type="email" id="email" name="email" required placeholder="you@example.com" autocomplete="email" class="field">
+            </div>
+          </div>
+
+          <div>
+            <label for="telegram" class="field-label">Telegram Handle</label>
+            <input type="text" id="telegram" name="telegram" placeholder="@handle" autocomplete="off" class="field">
+          </div>
+
+          <div>
+            <label for="message" class="field-label">Message *</label>
+            <textarea id="message" name="message" required placeholder="What's on your mind?" rows="5" class="field field--area"></textarea>
+          </div>
+
+          <div>
+            <button type="submit" class="btn btn-primary">Send message</button>
+            <p id="form-status" class="form-status" role="status" aria-live="polite" hidden></p>
+          </div>
+        </form>
+
+      </div>
+    </section>

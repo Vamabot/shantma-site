@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  <meta name="author" content="{{ site.name }}">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ socialDescription or description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ site.url }}{{ canonicalPath }}">
+  <meta property="og:image" content="{{ site.ogImage }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="{{ site.twitterHandle }}">
+  <meta name="twitter:creator" content="{{ site.twitterHandle }}">
+  <meta name="twitter:title" content="{{ title }}">
+  <meta name="twitter:description" content="{{ socialDescription or description }}">
+  <meta name="twitter:image" content="{{ site.ogImage }}">
+  <link rel="canonical" href="{{ site.url }}{{ canonicalPath }}">
+  <script type="application/ld+json">
+{{ person | jsonld | safe }}
+  </script>
+  {%- if faq %}
+  <script type="application/ld+json">
+{{ faqSchema | jsonld | safe }}
+  </script>
+  {%- endif %}
+  <link rel="icon" href="{{ site.favicon }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/js/site.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="page-wrap">
+
+{% include "nav.njk" %}
+
+  <main class="page-main" id="main">
+{{ content | safe }}
+  </main>
+
+{% include "footer.njk" %}
+
+</div>
+{%- for script in scripts %}
+<script src="/js/{{ script }}" defer></script>
+{%- endfor %}
+</body>
+</html>
