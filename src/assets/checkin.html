@@ -808,6 +808,110 @@
                 gap: 0.75rem;
             }
         }
+
+        /* ── Check-in log ── */
+        .header-left {
+            display: flex;
+            align-items: baseline;
+            gap: 1.1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .log-link {
+            background: none;
+            border: none;
+            padding: 0.15rem 0;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 400;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-bottom: 1px dotted var(--border-strong);
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+        .log-link:hover, .log-link:focus-visible { color: var(--terra); border-bottom-color: var(--terra); }
+        .log-link:focus-visible, .log-close:focus-visible, .log-remove:focus-visible {
+            outline: 2px solid var(--terra);
+            outline-offset: 3px;
+        }
+        .log-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 300;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            background: rgba(44, 24, 16, 0.38);
+            backdrop-filter: blur(3px);
+        }
+        .log-overlay.open { display: flex; }
+        .log-panel {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            max-height: min(72vh, 560px);
+            display: flex;
+            flex-direction: column;
+            background: var(--surface);
+            border: 1px solid var(--border-mid);
+            border-radius: 10px;
+            padding: 1.6rem 1.6rem 1.2rem;
+            box-shadow: 0 18px 50px rgba(44, 24, 16, 0.18);
+        }
+        .log-panel h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--terra);
+            margin-bottom: 0.2rem;
+        }
+        .log-summary { font-size: 0.8rem; color: var(--text-mid); margin-bottom: 1rem; }
+        .log-close {
+            position: absolute;
+            top: 0.9rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            line-height: 1;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0.2rem 0.4rem;
+        }
+        .log-close:hover { color: var(--terra); }
+        .log-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            overflow-y: auto;
+            border-top: 1px solid var(--border);
+        }
+        .log-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .log-date { font-size: 0.88rem; color: var(--text); }
+        .log-meta { display: block; font-size: 0.72rem; color: var(--text-muted); margin-top: 0.15rem; }
+        .log-remove {
+            background: none;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.68rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-sub);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .log-remove:hover { color: var(--terra); }
+        .log-empty { font-size: 0.85rem; color: var(--text-mid); line-height: 1.6; padding: 0.9rem 0 0.4rem; }
+        .log-note { font-size: 0.7rem; color: var(--text-muted); margin-top: 0.9rem; line-height: 1.5; }
     </style>
 </head>
 <body>
@@ -815,6 +919,7 @@
         <div class="header" id="header">
             <div class="header-left">
                 <h1 onclick="goToScreen(0)">Our Check-In</h1>
+                <button type="button" class="log-link" id="log-link" aria-haspopup="dialog" hidden>Check-in log</button>
             </div>
             <div class="facilitator-toggle">
                 <label>Facilitator:</label>
@@ -828,7 +933,7 @@
         <div class="main" id="main">
             <!-- Landing Screen -->
             <div class="screen screen-landing active">
-                <h2 class="landing-title" id="landing-title">Shant & Aubrey</h2>
+                <h2 class="landing-title" id="landing-title">Our Check-In</h2>
                 <p class="landing-date" id="landing-date"></p>
 
                 <div class="landing-description">
@@ -1069,6 +1174,18 @@
         </div>
     </div>
 
+    <!-- Check-in log -->
+    <div class="log-overlay" id="log-overlay">
+        <div class="log-panel" role="dialog" aria-modal="true" aria-labelledby="log-title">
+            <button type="button" class="log-close" id="log-close" aria-label="Close">&times;</button>
+            <h2 id="log-title">Check-in log</h2>
+            <p class="log-summary" id="log-summary"></p>
+            <ul class="log-list" id="log-list"></ul>
+            <p class="log-empty" id="log-empty" hidden></p>
+            <p class="log-note">A check-in is logged when you reach the last screen.</p>
+        </div>
+    </div>
+
     <!-- Repair Mode Overlay -->
     <div class="repair-overlay" id="repairOverlay">
         <div class="repair-modal">
@@ -1264,12 +1381,6 @@
                 document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
                 this.classList.add('active');
                 facilitator = this.dataset.facilitator;
-                const title = document.getElementById('landing-title');
-                title.style.opacity = '0.3';
-                setTimeout(() => {
-                    title.textContent = facilitator === 'Aubrey' ? 'Aubrey & Shant' : 'Shant & Aubrey';
-                    title.style.opacity = '1';
-                }, 150);
                 updateDualNames();
             });
         });
@@ -1369,6 +1480,130 @@
         runLandingSequence();
         updateDualNames();
         setupTouchHandlers();
+    </script>
+
+    <script>
+    /* ── Check-in log: shared across devices via /api/checkin-log ── */
+    (function () {
+        var API = '/api/checkin-log';
+        var link = document.getElementById('log-link');
+        var overlay = document.getElementById('log-overlay');
+        var list = document.getElementById('log-list');
+        var summary = document.getElementById('log-summary');
+        var empty = document.getElementById('log-empty');
+        var closeBtn = document.getElementById('log-close');
+        var entries = [];
+        var problem = null;          /* null | 'not_configured' | 'error' */
+        var loggedThisVisit = false;
+
+        function daysAgo(iso) {
+            var then = new Date(iso), now = new Date();
+            var a = new Date(then.getFullYear(), then.getMonth(), then.getDate());
+            var b = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            var days = Math.round((b - a) / 86400000);
+            if (days <= 0) return 'today';
+            if (days === 1) return 'yesterday';
+            if (days < 14) return days + ' days ago';
+            if (days < 60) return Math.round(days / 7) + ' weeks ago';
+            return Math.round(days / 30.4) + ' months ago';
+        }
+        function fullDate(iso) {
+            return new Date(iso).toLocaleDateString(undefined, { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+        }
+
+        function render() {
+            link.hidden = false;
+            link.textContent = entries.length ? 'Last check-in · ' + daysAgo(entries[0].at) : 'Check-in log';
+
+            list.textContent = '';
+            entries.forEach(function (entry) {
+                var li = document.createElement('li');
+                var text = document.createElement('span');
+                text.className = 'log-date';
+                text.textContent = fullDate(entry.at);
+                var meta = document.createElement('span');
+                meta.className = 'log-meta';
+                meta.textContent = daysAgo(entry.at) + (entry.facilitator ? ' · ' + entry.facilitator + ' facilitating' : '');
+                text.appendChild(meta);
+                var remove = document.createElement('button');
+                remove.type = 'button';
+                remove.className = 'log-remove';
+                remove.textContent = 'Remove';
+                remove.setAttribute('aria-label', 'Remove the check-in from ' + fullDate(entry.at));
+                remove.addEventListener('click', function () {
+                    if (!window.confirm('Remove the check-in from ' + fullDate(entry.at) + '?')) return;
+                    call('DELETE', API + '?id=' + encodeURIComponent(entry.id));
+                });
+                li.appendChild(text);
+                li.appendChild(remove);
+                list.appendChild(li);
+            });
+
+            if (problem === 'not_configured') {
+                summary.textContent = '';
+                empty.textContent = 'The log is not connected to storage yet, so nothing can be saved.';
+            } else if (problem) {
+                summary.textContent = '';
+                empty.textContent = 'The log could not be reached just now. Try again in a moment.';
+            } else if (!entries.length) {
+                summary.textContent = '';
+                empty.textContent = 'No check-ins logged yet.';
+            } else {
+                summary.textContent = entries.length === 1 ? '1 check-in so far.' : entries.length + ' check-ins so far.';
+                empty.textContent = '';
+            }
+            empty.hidden = !empty.textContent;
+            list.hidden = !entries.length;
+        }
+
+        function call(method, url, body) {
+            return fetch(url, {
+                method: method,
+                credentials: 'same-origin',
+                headers: body ? { 'Content-Type': 'application/json' } : undefined,
+                body: body ? JSON.stringify(body) : undefined
+            }).then(function (res) {
+                return res.json().catch(function () { return {}; }).then(function (data) {
+                    if (res.ok && Array.isArray(data.entries)) { entries = data.entries; problem = null; }
+                    else { problem = data.error === 'not_configured' ? 'not_configured' : 'error'; }
+                });
+            }).catch(function () { problem = 'error'; }).then(render);
+        }
+
+        function open() {
+            overlay.classList.add('open');
+            closeBtn.focus();
+            call('GET', API);
+        }
+        function close() {
+            overlay.classList.remove('open');
+            link.focus();
+        }
+
+        link.addEventListener('click', open);
+        closeBtn.addEventListener('click', close);
+        overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+        /* Keep swipes and the space bar from turning the page underneath. */
+        ['touchstart', 'touchmove', 'touchend'].forEach(function (type) {
+            overlay.addEventListener(type, function (e) { e.stopPropagation(); });
+        });
+        overlay.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') close();
+            e.stopPropagation();
+        });
+
+        /* Log one check-in when the closing screen is reached. */
+        var originalGoToScreen = window.goToScreen;
+        window.goToScreen = function (index) {
+            originalGoToScreen(index);
+            if (index === 8 && !loggedThisVisit) {
+                loggedThisVisit = true;
+                call('POST', API, { facilitator: typeof facilitator === 'string' ? facilitator : '' });
+            }
+        };
+
+        call('GET', API);
+    })();
     </script>
 </body>
   </div>
