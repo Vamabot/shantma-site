@@ -1,0 +1,31 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Who is Shant Marootian?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Shant Marootian is a startup operator and COO based in Charlotte, NC. He served as COO at Tessera (fmr. Fractional.art) and DELV (fmr. Element Finance), two crypto-native frontier startups, and has 5 years of consulting experience at Deloitte."}
+    },
+    {
+      "@type": "Question",
+      "name": "What did Shant Marootian do at Tessera?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Shant was the first hire at Tessera (fmr. Fractional.art), a collective ownership digital art company. He successfully helped raise a $7M Seed and $20M Series A, completed 3 product launches, and drove over $100M in onchain transaction volume."}
+    },
+    {
+      "@type": "Question",
+      "name": "What did Shant Marootian do at DELV?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Shant joined DELV (fmr. Element Finance), the pioneer of DeFi's first fixed-rate AMM protocol, as COO. He helped realign the team, cut stalled initiatives, defined partnership strategy, and managed a crisis that protected $4M in user funds with no loss."}
+    },
+    {
+      "@type": "Question",
+      "name": "What is the Startup Guide by Shant Marootian?",
+      "acceptedAnswer": {"@type": "Answer", "text": "The Startup Guide is an operator's 8-part framework for setting a startup's foundations, covering strategy, operations, product, and more, based on Shant's experience as COO at multiple venture-backed startups."}
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Shant Marootian have a website?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Shant's site offers distilled insights, inspiration, and lessons learned for others and his future self, since memory is unreliable. It is his small contribution to the decentralized system of open-source knowledge."}
+    }
+  ]
+}

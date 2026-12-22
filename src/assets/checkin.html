@@ -10,114 +10,12 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; }
 
-    /* Gate screen */
-    #gate {
-      position: fixed;
-      inset: 0;
-      background: #F5EAD7;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 10000;
-      font-family: 'Inter', sans-serif;
-    }
-
-    .gate-inner {
-      text-align: center;
-      padding: 2rem;
-    }
-
-    .gate-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 2rem;
-      color: #8B2E0A;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-      letter-spacing: -0.3px;
-    }
-
-    .gate-sub {
-      font-size: 0.8rem;
-      color: rgba(44,24,16,0.4);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 2.5rem;
-    }
-
-    .gate-form {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .gate-input {
-      background: #FFFDF8;
-      border: 1px solid rgba(139,46,10,0.22);
-      color: #2C1810;
-      font-family: 'Inter', sans-serif;
-      font-size: 1rem;
-      font-weight: 300;
-      padding: 0.8rem 1.4rem;
-      border-radius: 4px;
-      outline: none;
-      text-align: center;
-      letter-spacing: 0.15em;
-      width: 200px;
-      transition: border-color 0.2s;
-    }
-
-    .gate-input:focus { border-color: #8B2E0A; }
-
-    .gate-btn {
-      background: transparent;
-      color: #8B2E0A;
-      border: 1px solid rgba(139,46,10,0.38);
-      padding: 0.7rem 2.2rem;
-      font-size: 0.75rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      border-radius: 4px;
-      cursor: pointer;
-      font-family: 'Inter', sans-serif;
-      font-weight: 500;
-      transition: all 0.22s ease;
-    }
-
-    .gate-btn:hover { background: #8B2E0A; color: #F5EAD7; }
-
-    .gate-error {
-      font-size: 0.75rem;
-      color: rgba(139,46,10,0.6);
-      letter-spacing: 0.06em;
-      min-height: 1.2em;
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-
-    .gate-error.visible { opacity: 1; }
-
-    /* App hidden until unlocked */
-    #app { display: none; height: 100%; }
-    #app.unlocked { display: block; }
+    #app { height: 100%; }
   </style>
 </head>
 <body>
 
-  <!-- Password gate -->
-  <div id="gate">
-    <div class="gate-inner">
-      <h1 class="gate-title">Our Check-In</h1>
-      <p class="gate-sub">Private</p>
-      <form class="gate-form" onsubmit="tryUnlock(event)">
-        <input class="gate-input" id="pw" type="password" placeholder="password" autocomplete="off" autofocus>
-        <button class="gate-btn" type="submit">Enter</button>
-        <p class="gate-error" id="gate-error">Try again</p>
-      </form>
-    </div>
-  </div>
-
-  <!-- App (injected inline, hidden until unlocked) -->
+  <!-- Access is checked on the server (see middleware.js) before this page is sent. -->
   <div id="app">
 <head>
     <meta charset="UTF-8">
@@ -1475,37 +1373,6 @@
 </body>
   </div>
 
-  <script>
-    function tryUnlock(e) {
-      e.preventDefault();
-      const val = document.getElementById('pw').value.trim().toLowerCase();
-      const err = document.getElementById('gate-error');
-      if (val === 'love') {
-        document.getElementById('gate').style.opacity = '0';
-        document.getElementById('gate').style.transition = 'opacity 0.5s ease';
-        setTimeout(() => {
-          document.getElementById('gate').style.display = 'none';
-          const app = document.getElementById('app');
-          app.classList.add('unlocked');
-          // Re-run the app init functions now that it's visible
-          if (typeof initializeTimers === 'function') initializeTimers();
-          if (typeof runLandingSequence === 'function') runLandingSequence();
-          if (typeof updateDualNames === 'function') updateDualNames();
-          if (typeof setupTouchHandlers === 'function') setupTouchHandlers();
-        }, 500);
-      } else {
-        err.classList.add('visible');
-        document.getElementById('pw').value = '';
-        document.getElementById('pw').focus();
-        setTimeout(() => err.classList.remove('visible'), 2000);
-      }
-    }
-
-    // Allow Enter key
-    document.getElementById('pw').addEventListener('keydown', function(e) {
-      if (e.key === 'Enter') { tryUnlock(e); }
-    });
-  </script>
 
 </body>
 </html>

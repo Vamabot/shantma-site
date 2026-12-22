@@ -129,7 +129,6 @@ nav {
   border-left: 1px solid var(--border-mid);
   align-items: center;
 }
-/* .nav-social a styles are in the new block above */
 
 /* Hamburger */
 .nav-toggle {
@@ -241,6 +240,12 @@ section + section { border-top: 1px solid var(--border); }
 }
 
 /* ── Career block classes ── */
+.career-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem 3rem;
+}
+
 .career-label {
   font-size: 0.62rem;
   letter-spacing: 0.16em;
@@ -411,15 +416,186 @@ footer {
   gap: 1rem;
   align-items: center;
 }
-/* .footer-social a styles defined in new utility block */
 
 /* ── Fade-in ── */
-.fade-in {
+/* Content is visible by default. site.js adds .js to <html>, and only then
+   are .fade-in elements hidden until they scroll into view. */
+.js .fade-in {
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 0.55s ease, transform 0.55s ease;
 }
-.fade-in.visible { opacity: 1; transform: translateY(0); }
+.js .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* Above-the-fold entrance: pure CSS, no script needed. */
+.rise { animation: rise 0.55s ease both; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Accessibility ── */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 200;
+  background: var(--sienna);
+  color: #FAF4EC;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 0.6rem 1rem;
+  border-radius: 3px;
+}
+.skip-link:focus { top: 0.6rem; }
+
+:focus-visible {
+  outline: 2px solid var(--sienna);
+  outline-offset: 3px;
+}
+main:focus { outline: none; }
+
+/* ── Home: hero ── */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: calc(100svh - 56px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 5rem;
+  border-top: none;
+}
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  display: block;
+}
+.hero-inner { position: relative; z-index: 1; }
+.hero-eyebrow { margin-bottom: 1.5rem; }
+.hero-meta { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
+.hero-links { display: flex; gap: 1.4rem; align-items: center; }
+.pronounce {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  border-left: 2px solid var(--sienna-dim);
+  padding-left: 0.9rem;
+  letter-spacing: 0.02em;
+}
+.pronounce a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.link-quiet { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; }
+
+/* ── Home: guide call-to-action ── */
+.cta-row { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
+.eyebrow-tight { margin-bottom: 0.75rem; }
+.cta-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+  max-width: 500px;
+}
+
+/* ── Inner pages: first section ── */
+.section-first { padding-top: 5rem; border-top: none; }
+.section-first--short { padding-bottom: 4rem; }
+.section-title--roomy { margin-bottom: 2rem; }
+.section-title--tight { margin-bottom: 0.75rem; }
+
+/* ── About ── */
+.about-header-grid { display: grid; grid-template-columns: 1fr auto; gap: 4rem; align-items: start; }
+.about-photo img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 6px;
+  border: 1px solid var(--border-mid);
+  display: block;
+}
+.prose-intro { font-size: 0.95rem; color: var(--text-mid); line-height: 1.8; max-width: 600px; }
+.prose-intro p + p { margin-top: 1.2rem; }
+.measure { max-width: 680px; }
+.prose {
+  font-size: 0.95rem;
+  color: var(--text-mid);
+  line-height: 1.85;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+.prose strong { color: var(--text); font-weight: 500; }
+.prose a { color: var(--sienna); text-decoration: underline; text-underline-offset: 3px; }
+.prose-aside { font-size: 0.85rem; color: var(--text-dim); }
+.philosophy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+.subhead {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+.body-sm { font-size: 0.9rem; color: var(--text-mid); line-height: 1.85; }
+.quotes { display: flex; flex-direction: column; gap: 2rem; max-width: 680px; }
+.quote { border-left: 2px solid var(--sienna-dim); padding-left: 1.4rem; }
+.quote p { font-size: 0.95rem; color: var(--text-mid); line-height: 1.8; margin-bottom: 0.5rem; }
+.quote cite {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-style: normal;
+}
+
+/* ── Contact ── */
+.lede { font-size: 0.9rem; color: var(--text-mid); margin-bottom: 3.5rem; }
+.contact-form { max-width: 520px; display: flex; flex-direction: column; gap: 1.2rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.field-label {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 0.5rem;
+}
+.field {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border-mid);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 300;
+  padding: 0.8rem 1rem;
+  border-radius: 3px;
+  transition: border-color 0.2s;
+}
+.field:focus { border-color: var(--sienna); }
+.field:focus-visible { outline-offset: 1px; }
+.field--area { resize: vertical; line-height: 1.6; }
+.field::placeholder { color: var(--text-dim); }
+.form-status { font-size: 0.8rem; color: var(--text-dim); margin-top: 0.75rem; }
+.form-status.is-ok { color: var(--amber); }
+
+/* ── Startup guide ── */
+.guide-title { max-width: 620px; margin-bottom: 1.5rem; }
+.guide-intro { font-size: 0.95rem; color: var(--text-mid); max-width: 580px; line-height: 1.8; margin-bottom: 3rem; }
+.guide-cta { margin-bottom: 3rem; }
+.guide-frame {
+  width: 100%;
+  border: 1px solid var(--border-mid);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.guide-frame iframe { display: block; border: 0; }
 
 /* ── Responsive ── */
 @media (max-width: 760px) {
@@ -453,11 +629,35 @@ footer {
   }
   .nav-toggle { display: flex; }
 
+  .about-header-grid { grid-template-columns: 1fr; }
+  .about-photo { display: none; }
+  .philosophy-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+
   /* Career grid: 1 col on mobile */
-  .career-grid { grid-template-columns: 1fr !important; gap: 2.5rem !important; }
+  .career-grid { grid-template-columns: 1fr; gap: 2.5rem; }
 }
 
 @media (min-width: 761px) and (max-width: 1024px) {
   /* Career grid: 2 col on tablet */
-  .career-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .career-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 540px) {
+  .form-row { grid-template-columns: 1fr; }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .fade-in,
+  .rise {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

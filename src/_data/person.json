@@ -1,0 +1,27 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Shant Marootian",
+  "url": "https://shantma.com",
+  "image": "https://shantma.com/headshot.jpg",
+  "sameAs": [
+    "https://twitter.com/smaroo",
+    "https://www.linkedin.com/in/shantma",
+    "https://www.instagram.com/shantmacom/"
+  ],
+  "jobTitle": "Startup Operator & COO",
+  "description": "Startup operator and COO at Tessera and DELV. Former Deloitte consultant. Long-term internet-native investor and builder in crypto, AI, and capital.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Charlotte",
+    "addressRegion": "NC",
+    "addressCountry": "US"
+  },
+  "alumniOf": [
+    { "@type": "Organization", "name": "Deloitte Consulting" },
+    { "@type": "Organization", "name": "Tessera" },
+    { "@type": "Organization", "name": "DELV (fmr. Element Finance)" },
+    { "@type": "Organization", "name": "Villanova University" }
+  ],
+  "knowsAbout": ["DeFi", "Crypto", "Startups", "Product Strategy", "Operations", "Venture Capital", "AI"]
+}

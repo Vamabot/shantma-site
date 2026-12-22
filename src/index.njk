@@ -1,0 +1,93 @@
+---
+layout: base.njk
+permalink: /index.html
+canonicalPath: /
+title: "Shant Marootian: Operator, Builder, Investor"
+description: "Shant Marootian is a startup operator based in Charlotte, NC. He was the former COO at Tessera and DELV. He comes from a Deloitte consulting background with a degree in electrical engineering."
+scripts:
+  - hero.js
+---
+{%- from "icons.njk" import linkedin, x -%}
+
+    <!-- Hero -->
+    <section id="hero" class="hero">
+      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-inner">
+        <p class="section-eyebrow hero-eyebrow rise">People · Product · Strategy · Operations</p>
+        <h1 class="hero-headline rise">I like to solve meaningful challenges, with intensity and care.</h1>
+        <div class="hero-meta rise">
+          <span class="pronounce">Pronounced '<a href="https://nameberry.com/b/boy-baby-name-shant" target="_blank" rel="noopener">Shahnt Muh-roo-tee-inn</a>'</span>
+          <div class="hero-links">
+            <a href="/about" class="hero-link">About</a>
+            <a href="{{ site.social.linkedin }}" target="_blank" rel="noopener" class="hero-social-icon" aria-label="LinkedIn">{{ linkedin(17) }}</a>
+            <a href="{{ site.social.x }}" target="_blank" rel="noopener" class="hero-social-icon" aria-label="X / Twitter">{{ x(16) }}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Background -->
+    <section id="background">
+      <div class="container">
+        <span class="section-eyebrow fade-in">Background</span>
+        <div class="rule fade-in"></div>
+        <div class="career-grid">
+
+          <div class="fade-in">
+            <p class="career-label">Startups</p>
+            <h2 class="career-title">4 Years, COO</h2>
+            <ul class="career-list">
+              <li>DELV (fmr. Element Finance)</li>
+              <li>Tessera (fmr. Fractional.art)</li>
+              <li>4 Product Launches</li>
+              <li>Backed by a16z, Polychain, SVA / Paradigm, Robot Ventures</li>
+            </ul>
+          </div>
+
+          <div class="fade-in">
+            <p class="career-label">Consulting</p>
+            <h2 class="career-title">5 Years</h2>
+            <ul class="career-list">
+              <li>Deloitte Consulting</li>
+              <li>10+ Client Projects, F500</li>
+              <li>Org Design · PM · Tech Strategy</li>
+              <li>M&amp;A · CIO / CTO Advisor</li>
+            </ul>
+          </div>
+
+          <div class="fade-in">
+            <p class="career-label">Discovery</p>
+            <h2 class="career-title">20+ Years, Internet-native</h2>
+            <ul class="career-list">
+              <li>Online since 2002</li>
+              <li>Onchain since 2017</li>
+              <li>Close attention: Apple (2007-2012) · Diggnation Weekly (2007-2011) · Tesla Master Plans · Blockchain (2017-present)</li>
+            </ul>
+          </div>
+
+          <div class="fade-in">
+            <p class="career-label">Investments</p>
+            <h2 class="career-title">Ongoing, <a href="https://adin.online/" target="_blank" rel="noopener noreferrer" class="link-quiet">ADIN</a> Scout</h2>
+            <ul class="career-list">
+              <li>Notable Holdings: AAPL (2011) · TSLA (2014) · BTC (2017) · PLTR (2020)</li>
+              <li>Notable Losses: ARKK &amp; ARKG (2014) · EXAS (2018) · AMT (2020)</li>
+              <li>Angel Investor: Mezzanine, Awaken Tax, Euphoria Finance</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Startup Guide CTA -->
+    <section>
+      <div class="container">
+        <div class="cta-row fade-in">
+          <div>
+            <span class="section-eyebrow eyebrow-tight">Startup Guide</span>
+            <h2 class="cta-title">An Operator's 8-Part Guide to Setting a Startup's Foundations</h2>
+          </div>
+          <a href="/startup-guide" class="btn btn-outline">Read the guide →</a>
+        </div>
+      </div>
+    </section>
