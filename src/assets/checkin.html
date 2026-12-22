@@ -828,7 +828,7 @@
         <div class="main" id="main">
             <!-- Landing Screen -->
             <div class="screen screen-landing active">
-                <h2 class="landing-title" id="landing-title">Shant & Aubrey</h2>
+                <h2 class="landing-title" id="landing-title">Our Check-In</h2>
                 <p class="landing-date" id="landing-date"></p>
 
                 <div class="landing-description">
@@ -1264,12 +1264,6 @@
                 document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
                 this.classList.add('active');
                 facilitator = this.dataset.facilitator;
-                const title = document.getElementById('landing-title');
-                title.style.opacity = '0.3';
-                setTimeout(() => {
-                    title.textContent = facilitator === 'Aubrey' ? 'Aubrey & Shant' : 'Shant & Aubrey';
-                    title.style.opacity = '1';
-                }, 150);
                 updateDualNames();
             });
         });
